@@ -1,3 +1,38 @@
+document.addEventListener("DOMContentLoaded", function () {
+
+    const heartButton = document.getElementById("heartButton");
+    const startScreen = document.getElementById("startScreen");
+    const mainContent = document.getElementById("mainContent");
+    const bgMusic = document.getElementById("bgMusic");
+
+/* =========================
+       BOTÃO CORAÇÃO
+    ========================== */
+
+     heartButton.addEventListener("click", function(){
+
+        bgMusic.volume = 0;
+        bgMusic.play();
+        
+        let volume = 0;
+        const fade = setInterval(()=>{
+            if(volume < 0.5){
+                volume += 0.02;
+                bgMusic.volume = volume;
+            } else {
+                clearInterval(fade);
+            }
+        },100);
+
+        mainContent.style.opacity = "1";
+        startScreen.style.opacity = "0";
+        setTimeout(()=>{
+            startScreen.style.display="none";
+        },1500);
+    });
+
+});
+
 // ==============================
 // CONFIGURAÇÃO DAS IMAGENS
 // ==============================
